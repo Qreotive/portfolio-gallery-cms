@@ -1,0 +1,170 @@
+.scrollContainer {
+  /* This controls how much scrolling is required to reach the end */
+  height: 600vh;
+  position: relative;
+  width: 100%;
+}
+
+.stickyViewport {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-bg); /* Light gallery vibe */
+  /* This is the magic for CSS 3D */
+  perspective: 1000px;
+  perspective-origin: center center;
+}
+
+.scene {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Ensure children can be 3D transformed */
+  transform-style: preserve-3d;
+}
+
+.camera {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+}
+
+.hallway {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photoWrapper {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  width: max-content;
+  height: max-content;
+  transform-style: preserve-3d;
+}
+
+/* Analog frame style */
+.frame {
+  background-color: var(--color-frame-bg, #f4eee7);
+  padding: 1vw 1vw 4vw 1vw; /* Polaroid style padding */
+  box-shadow: 0 15px 50px var(--color-frame-shadow, rgba(0,0,0,0.15));
+  border-radius: var(--frame-border-radius, 4px);
+  border: var(--frame-border-width, 1px) var(--frame-border-style, solid) var(--color-frame-border, rgba(74, 21, 37, 0.15));
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.frame:hover {
+  border-color: var(--color-frame-border-hover, var(--color-accent));
+}
+
+.imageContainer {
+  position: relative;
+  width: 40vw; /* Responsive size */
+  max-width: 600px;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+  filter: sepia(0.2) contrast(1.1) brightness(0.9); /* Subtle analog feel */
+}
+
+.caption {
+  font-family: var(--font-heading);
+  color: var(--color-heading, #333);
+  font-size: 1.5rem;
+  text-align: center;
+  margin-top: 1.5vw;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.topCenterName {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+  z-index: 20;
+  cursor: pointer;
+  white-space: nowrap;
+  transform-origin: top center;
+}
+
+.aboutBoard {
+  position: absolute;
+  width: 60vw;
+  max-width: 800px;
+  text-align: center;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  padding: 3rem;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  z-index: 10;
+}
+
+.aboutBoard h1 {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+}
+
+.aboutBoard h2 {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-muted);
+  margin-bottom: 2rem;
+}
+
+.aboutBoard p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.links a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.links a:hover {
+  border-color: var(--color-text);
+}

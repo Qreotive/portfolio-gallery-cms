@@ -1,0 +1,29 @@
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-cursor, var(--color-accent));
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-cursor-border, var(--color-accent));
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+@media (max-width: 768px) {
+  .cursorDot, .cursorRing {
+    display: none;
+  }
+}

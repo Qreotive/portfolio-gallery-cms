@@ -1,0 +1,128 @@
+:root {
+  --color-bg: #F4EFEA;
+  --color-card-bg: #EAE3DC;
+  --color-text: #5C323E;
+  --color-heading: #5C323E;
+  --color-muted: #907B7F;
+  --color-accent: #8B2942;
+  --color-accent-2: #B3546F;
+  --color-border: rgba(74, 21, 37, 0.12);
+
+  --font-heading: var(--font-cormorant), serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+  --font-heading-weight: 700;
+  --heading-letter-spacing: -0.02em;
+
+  --color-frame-bg: transparent;
+  --color-frame-border: rgba(74, 21, 37, 0.15);
+  --frame-border-width: 1px;
+  --frame-border-style: solid;
+  --frame-border-radius: 20px;
+  --color-frame-shadow: rgba(0, 0, 0, 0.05);
+  --color-frame-border-hover: #8B2942;
+
+  --color-btn-bg: #5C323E;
+  --color-btn-text: #F4EFEA;
+  --color-btn-border: rgba(74, 21, 37, 0.2);
+  --color-btn-hover-bg: #8B2942;
+  --color-btn-hover-text: #FFFFFF;
+  --btn-border-radius: 50px;
+  --color-card-border: rgba(74, 21, 37, 0.1);
+
+  --color-header-bg: rgba(244, 239, 234, 0.85);
+  --color-footer-bg: #3D212A;
+  --color-marquee-bg: #3D212A;
+  --color-marquee-text: #F4EFEA;
+  --color-preloader-bg: #3D212A;
+  --color-modal-bg: #F4EFEA;
+
+  --color-cursor: #8B2942;
+  --color-cursor-border: rgba(139, 41, 66, 0.4);
+  --grain-opacity: 0.04;
+
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+
+  --transition-smooth: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Enable vertical resize for React Quill */
+.ql-container {
+  min-height: 200px;
+}
+.ql-editor {
+  min-height: 200px;
+  resize: vertical;
+  overflow-y: auto !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-heading, inherit);
+  font-weight: var(--font-heading-weight, 700);
+  line-height: 1.1;
+  letter-spacing: var(--heading-letter-spacing, -0.02em);
+}
+
+::selection {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* Lenis CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}

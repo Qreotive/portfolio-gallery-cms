@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Photo {
+  id        String   @id @default(uuid())
+  title     String
+  subtitle  String
+  url       String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSettings {
+  id           String @id @default("global")
+  contactEmail String @default("hello@example.com")
+  heroText     String @default("YOUR NAME")
+  aboutTitle   String @default("Art Director & Independent Creative")
+  aboutText    String @default("A short bio goes here. Describe your background, your craft, and what drives your creative work.")
+  footerTitle  String @default("Let's work together.")
+  footerText   String @default("Open for commissions and creative collaborations.")
+  creditText   String @default("Crafted by")
+  agencyName   String @default("Your Studio")
+  agencyUrl    String @default("https://example.com")
+  footerLinks  String @default("[{\"label\":\"Instagram\",\"url\":\"#\"},{\"label\":\"LinkedIn\",\"url\":\"#\"}]") // Stored as JSON string
+  headingFont  String @default("var(--font-cormorant)")
+  bodyFont     String @default("var(--font-dm-sans)")
+  
+  // SMTP Settings
+  smtpHost     String?
+  smtpPort     String?
+  smtpUser     String?
+  smtpPass     String?
+
+  themeConfig  String   @default("{}") // Stored as JSON string for visual theme settings
+  
+  updatedAt    DateTime @updatedAt
+}

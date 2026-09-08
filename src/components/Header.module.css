@@ -1,0 +1,260 @@
+.header {
+  --header-pad-x: var(--spacing-xl);
+  --logo-final-x: 0px;
+  --logo-initial-font: 12vw;
+  --logo-final-font: 60px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 80px;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.logoContainer, .menuToggle {
+  pointer-events: auto;
+}
+
+.logoContainer {
+  position: absolute;
+  top: 5px;
+  left: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  text-decoration: none;
+}
+
+.svgQ {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  margin-right: -0.05em;
+}
+
+.reotiveText {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--color-text);
+  text-transform: lowercase;
+  letter-spacing: -0.05em;
+  /* Slightly smaller than Q */
+  font-size: 0.8em; 
+  margin-left: 0.05em;
+}
+
+.menuToggle {
+  position: absolute;
+  top: 15px;
+  right: var(--header-pad-x);
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  padding: 0.5rem;
+  font-weight: 500;
+  display: none; /* Hidden on desktop by default */
+}
+
+/* Desktop Inline Navigation */
+.desktopNav {
+  position: absolute;
+  top: 15px;
+  right: var(--header-pad-x);
+  display: flex;
+  gap: 2.5rem;
+  pointer-events: auto;
+  align-items: center;
+}
+
+.desktopNav:hover .desktopNavLink:not(:hover) {
+  opacity: 0.3;
+  filter: blur(2px);
+}
+
+.desktopNavLink {
+  position: relative;
+  display: inline-block;
+  padding: 5px 0;
+  cursor: pointer;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+  text-decoration: none;
+}
+
+.navTextBase {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5C5A56;
+  display: inline-block;
+}
+
+.navTextHover {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text); /* Tam siyah */
+  font-style: italic; /* Harika bir Awwwards detayı */
+  position: absolute;
+  top: 5px; /* Padding ile eşleşir */
+  left: 0;
+  display: inline-block;
+  white-space: nowrap;
+  
+  /* The Wipe Animation */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.desktopNavLink:hover .navTextHover {
+  clip-path: inset(0 0% 0 0);
+}
+
+.desktopActive .navTextBase {
+  color: var(--color-text);
+}
+
+.fullscreenMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100dvh; /* dynamic vh for mobile browser UI */
+  background-color: #1a1a1a; /* Very dark, sophisticated charcoal */
+  color: var(--color-bg);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+  overflow: hidden;
+  overscroll-behavior: contain; /* prevent body scroll chaining */
+}
+
+.navLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  z-index: 1;
+  text-align: left; /* Keep left alignment for staggered effect */
+}
+
+.linkWrapper {
+  overflow: hidden;
+  padding: 0;
+}
+
+.navLink {
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 15vw, 12rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-bg);
+  line-height: 0.9;
+  display: inline-block;
+  transition: color 0.4s ease, transform 0.4s ease, opacity 0.4s ease;
+  transform-origin: left center;
+}
+
+.navLink:hover {
+  color: var(--color-accent);
+  font-style: italic;
+  transform: translateX(3vw);
+  opacity: 0.8;
+}
+
+.active {
+  color: var(--color-accent) !important;
+  font-style: italic;
+}
+
+.menuFooter {
+  position: absolute;
+  bottom: 5vh;
+  left: 5vw;
+  right: 5vw;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.5);
+  z-index: 1;
+}
+
+.menuFooterCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.menuFooterCol span {
+  font-size: 0.7rem;
+  opacity: 0.5;
+  margin-bottom: 0.2rem;
+}
+
+.menuFooterCol a {
+  color: var(--color-bg);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.menuFooterCol a:hover {
+  opacity: 0.7;
+}
+
+.socials {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+  .header {
+    --header-pad-x: var(--spacing-md);
+    --logo-initial-font: 14vw;
+    --logo-final-font: 40px;
+    height: 60px;
+  }
+  .menuToggle {
+    display: block; /* Show on mobile */
+    top: 10px;
+  }
+  .logoContainer {
+    top: 10px;
+  }
+  .desktopNav {
+    display: none; /* Hide inline nav on mobile */
+  }
+  .fullscreenMenu {
+    padding: var(--spacing-lg);
+  }
+  .navLinks {
+    gap: 2vh;
+    margin-top: 0;
+    align-items: flex-start;
+  }
+  .navLink {
+    font-size: clamp(3rem, 16vw, 6rem);
+  }
+  .menuFooter {
+    left: var(--spacing-lg);
+    right: var(--spacing-lg);
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
