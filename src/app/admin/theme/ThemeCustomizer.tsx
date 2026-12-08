@@ -29,7 +29,7 @@ export default function ThemeCustomizer({ initialTheme }: { initialTheme: ThemeC
     const vars = themeToCssVariables(theme);
     iframeRef.current.contentWindow.postMessage(
       { type: "THEME_UPDATE", cssVars: vars, theme },
-      "*"
+      window.location.origin
     );
   }, [theme, previewPage]);
 

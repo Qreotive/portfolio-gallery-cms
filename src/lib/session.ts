@@ -1,21 +1,26 @@
 import * as jose from 'jose';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_fallback_key_for_development_only';
-const encodedSecret = new TextEncoder().encode(JWT_SECRET);
+function getSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret && process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET is not set');
+  }
+  return new TextEncoder().encode(secret || 'development_only_secret');
+}
 
 export async function createSessionCookie(userId: string, email: string): Promise<string> {
   const jwt = await new jose.SignJWT({ id: userId, email })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('7d')
-    .sign(encodedSecret);
+    .sign(getSecret());
     
   return jwt;
 }
 
 export async function verifySessionCookie(token: string) {
   try {
-    const { payload } = await jose.jwtVerify(token, encodedSecret);
+    const { payload } = await jose.jwtVerify(token, getSecret());
     return payload;
   } catch (err) {
     return null;

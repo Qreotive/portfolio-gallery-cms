@@ -2,6 +2,7 @@
 
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { requireAuth } from "@/lib/require-auth";
 
 export async function getPhotos() {
   return await prisma.photo.findMany({
@@ -10,6 +11,7 @@ export async function getPhotos() {
 }
 
 export async function createPhoto(data: { title: string; subtitle: string; url: string; order: number }) {
+  await requireAuth();
   await prisma.photo.create({ data });
   revalidatePath("/", "layout");
   revalidatePath("/admin/photos", "layout");
@@ -17,6 +19,7 @@ export async function createPhoto(data: { title: string; subtitle: string; url: 
 }
 
 export async function updatePhoto(id: string, data: { title?: string; subtitle?: string; url?: string; order?: number }) {
+  await requireAuth();
   await prisma.photo.update({
     where: { id },
     data
@@ -27,6 +30,7 @@ export async function updatePhoto(id: string, data: { title?: string; subtitle?:
 }
 
 export async function deletePhoto(id: string) {
+  await requireAuth();
   await prisma.photo.delete({ where: { id } });
   revalidatePath("/", "layout");
   revalidatePath("/admin/photos", "layout");
@@ -34,6 +38,7 @@ export async function deletePhoto(id: string) {
 }
 
 export async function reorderPhotos(updates: { id: string; order: number }[]) {
+  await requireAuth();
   await prisma.$transaction(
     updates.map(update => 
       prisma.photo.update({

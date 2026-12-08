@@ -1,7 +1,14 @@
 import { NextResponse } from 'next/server';
 import { put } from '@vercel/blob';
+import { requireAuth } from '@/lib/require-auth';
 
 export async function POST(request: Request) {
+  try {
+    await requireAuth();
+  } catch {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const data = await request.formData();
     const file: File | null = data.get('file') as unknown as File;

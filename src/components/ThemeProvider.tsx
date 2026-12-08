@@ -33,6 +33,7 @@ export default function ThemeProvider({
   // Real-time postMessage listener from admin customizer iframe
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
       if (event.data && event.data.type === "THEME_UPDATE") {
         if (event.data.cssVars) {
           Object.entries(event.data.cssVars).forEach(([key, val]) => {

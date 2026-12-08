@@ -3,8 +3,10 @@
 import prisma from "@/lib/prisma";
 import { fontVarToFontFamily } from "@/lib/theme";
 import { revalidatePath } from "next/cache";
+import { requireAuth } from "@/lib/require-auth";
 
 export async function updateSettings(inputData: any) {
+  await requireAuth();
   const data = { ...inputData };
 
   try {
